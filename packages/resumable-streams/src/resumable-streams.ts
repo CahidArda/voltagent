@@ -14,6 +14,7 @@ import type {
   ResumableStreamStore,
   ResumableStreamStoreOptions,
   ResumableStreamSubscriber,
+  ResumableStreamUpstashStoreOptions,
   ResumableStreamVoltOpsStoreOptions,
 } from "./types";
 
@@ -444,6 +445,32 @@ export async function createResumableStreamRedisStore(
   const activeStreamStore = createActiveStreamStoreFromPublisher(publisher, keyPrefix);
   const mergedStore = mergeStreamAndActiveStore(streamStore, activeStreamStore);
   return markResumableStreamStoreType(mergedStore, "redis", "Redis");
+}
+
+export async function createResumableStreamUpstashStore(
+  options: ResumableStreamUpstashStoreOptions = {},
+): Promise<ResumableStreamStore> {
+  const { createResumableStreamContext } = await import("resumable-stream/generic");
+  const { createUpstashPublisher, createUpstashSubscriber } = await import(
+    "@upstash/agentkit-resumable-stream"
+  );
+  const { Redis } = await import("@upstash/redis");
+  const keyPrefix = options.keyPrefix ?? DEFAULT_KEY_PREFIX;
+
+  const redis = options.redis ?? Redis.fromEnv();
+  const publisher = createUpstashPublisher(redis);
+  const subscriber = createUpstashSubscriber(redis);
+
+  const streamStore = createResumableStreamContext({
+    keyPrefix,
+    waitUntil: options.waitUntil ?? null,
+    publisher,
+    subscriber,
+  }) as ResumableStreamStore;
+
+  const activeStreamStore = createActiveStreamStoreFromPublisher(publisher, keyPrefix);
+  const mergedStore = mergeStreamAndActiveStore(streamStore, activeStreamStore);
+  return markResumableStreamStoreType(mergedStore, "upstash", "Upstash Redis");
 }
 
 export async function createResumableStreamGenericStore(

@@ -7,6 +7,7 @@ export type {
   ResumableStreamSubscriber,
   ResumableStreamStore,
   ResumableStreamStoreOptions,
+  ResumableStreamUpstashStoreOptions,
   ResumableStreamVoltOpsStoreOptions,
 } from "./types";
 export {
@@ -14,6 +15,7 @@ export {
   createResumableStreamGenericStore,
   createResumableStreamMemoryStore,
   createResumableStreamRedisStore,
+  createResumableStreamUpstashStore,
   createResumableStreamVoltOpsStore,
   createMemoryResumableStreamActiveStore,
   resolveResumableStreamAdapter,

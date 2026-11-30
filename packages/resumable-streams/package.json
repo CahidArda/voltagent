@@ -4,6 +4,8 @@
   "version": "2.0.2",
   "author": "VoltAgent Team",
   "dependencies": {
+    "@upstash/agentkit-resumable-stream": "^0.1.0",
+    "@upstash/redis": "^1.41.1",
     "@voltagent/core": "^2.6.6",
     "@voltagent/internal": "^1.0.2",
     "redis": "^4.7.0",

@@ -183,6 +183,27 @@ const adapter = await createResumableStreamAdapter({ streamStore: customStreamSt
 
 If you pass custom clients, you must connect them yourself.
 
+### Upstash Redis store
+
+`createResumableStreamUpstashStore` uses [Upstash Redis](https://upstash.com/docs/redis/overall/getstarted) over HTTP, so it works on serverless and edge runtimes.  
+It uses `Redis.fromEnv()` by default. Pass your own client as `redis` to configure it.
+
+```ts
+import { Redis } from "@upstash/redis";
+import {
+  createResumableStreamAdapter,
+  createResumableStreamUpstashStore,
+} from "@voltagent/resumable-streams";
+
+// Option A: Redis.fromEnv()
+const streamStore = await createResumableStreamUpstashStore();
+const adapter = await createResumableStreamAdapter({ streamStore });
+
+// Option B: pass your own client
+const redis = new Redis({ url: "https://<your-db>.upstash.io", token: "<token>" });
+const customStreamStore = await createResumableStreamUpstashStore({ redis });
+```
+
 ### Memory store (dev/test)
 
 `createResumableStreamMemoryStore` keeps everything in-process.  
@@ -507,6 +528,22 @@ const customStreamStore = await createResumableStreamRedisStore({ publisher, sub
 ```
 
 If you pass custom clients, you must connect them yourself.
+
+### createResumableStreamUpstashStore
+
+Creates an Upstash Redis-backed stream store.
+
+Props:
+
+- `keyPrefix` (optional): prefix for Redis keys.
+- `waitUntil` (optional): keep-alive hook for serverless environments.
+- `redis` (optional): `@upstash/redis` client. Defaults to `Redis.fromEnv()`.
+
+```ts
+import { createResumableStreamUpstashStore } from "@voltagent/resumable-streams";
+
+const streamStore = await createResumableStreamUpstashStore({ keyPrefix: "voltagent" });
+```
 
 ### createResumableStreamVoltOpsStore
 

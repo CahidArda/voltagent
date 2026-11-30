@@ -1,3 +1,4 @@
+import type { Redis } from "@upstash/redis";
 import type { ResumableStreamContext, VoltOpsClient } from "@voltagent/core";
 import type { Publisher, Subscriber } from "resumable-stream";
 
@@ -30,6 +31,10 @@ export type ResumableStreamStoreOptions = {
 export type ResumableStreamRedisStoreOptions = ResumableStreamStoreOptions & {
   publisher?: ResumableStreamPublisher;
   subscriber?: ResumableStreamSubscriber;
+};
+
+export type ResumableStreamUpstashStoreOptions = ResumableStreamStoreOptions & {
+  redis?: Redis;
 };
 
 export type ResumableStreamGenericStoreOptions = ResumableStreamStoreOptions & {

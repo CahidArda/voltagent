@@ -4254,6 +4254,12 @@ importers:
 
   packages/resumable-streams:
     dependencies:
+      '@upstash/agentkit-resumable-stream':
+        specifier: ^0.1.0
+        version: 0.1.0(resumable-stream@2.2.10)
+      '@upstash/redis':
+        specifier: ^1.41.1
+        version: 1.41.1
       '@voltagent/core':
         specifier: ^2.6.6
         version: link:../core
@@ -21357,6 +21363,21 @@ packages:
     requiresBuild: true
     dev: false
     optional: true
+
+  /@upstash/agentkit-resumable-stream@0.1.0(resumable-stream@2.2.10):
+    resolution: {integrity: sha512-U3qv0HdSZAvbsBrjjPL5qYSvixbNgxNABEaHTZglqc06mbn+dyh8q5hM4zWRM3NpP8dnTLfeQUfCkJ3bRJ/4lQ==}
+    peerDependencies:
+      resumable-stream: '>=2.2.10'
+    dependencies:
+      '@upstash/redis': 1.41.1
+      resumable-stream: 2.2.10
+    dev: false
+
+  /@upstash/redis@1.41.1:
+    resolution: {integrity: sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w==}
+    dependencies:
+      uncrypto: 0.1.3
+    dev: false
 
   /@urql/core@5.2.0:
     resolution: {integrity: sha512-/n0ieD0mvvDnVAXEQgX/7qJiVcvYvNkOHeBvkwtylfjydar123caCXcl58PXFY11oU1oquJocVXHxLAbtv4x1A==}
